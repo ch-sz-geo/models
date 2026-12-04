@@ -13,10 +13,10 @@ jobs:
       contents: write
     steps:
       - name: Checkout THIS repository first
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
        
       - name: Checkout the repo that triggered this workflow
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.event.client_payload.repo }}
           ref: ${{ github.event.client_payload.sha }}
