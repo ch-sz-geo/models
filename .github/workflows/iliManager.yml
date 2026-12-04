@@ -20,12 +20,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
         
       - name: ilimanagerInstalation
-        uses: ch-sz-geo/interlis-setup-action/setup-ilimanager@v1
+        uses: ch-sz-geo/interlis-setup-action/setup-ilimanager@v2
         with:
           path: ../ilimanager
 
@@ -84,10 +84,10 @@ jobs:
           java -jar ../ilimanager/ilimanager.jar --updateIliModels --out ilimodels.xml --repos ./
         
       - name: Set up JDK 25
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v5
         with:
           java-version: '25'
-          distribution: 'adopt'
+          distribution: 'temurin'
           
       - name: verify java Version
         run: java --version
