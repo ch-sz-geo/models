@@ -17,14 +17,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up JDK 25
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v5
         with:
           java-version: '25'
-          distribution: 'adopt'
+          distribution: 'temurin'
       - name: ili2cInstalation
-        uses: ch-sz-geo/interlis-setup-action/setup-iliCompiler@v1
+        uses: ch-sz-geo/interlis-setup-action/setup-iliCompiler@v2
         with:
           path: ../ili2c
       - name: verify java Version
