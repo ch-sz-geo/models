@@ -1,0 +1,92 @@
+INTERLIS 2.4;
+!!==============================================================================
+!!@ Title               = "mobile Alarmierung";
+!!@ shortDescription    = "Dieses Modell führt die Informationen zur mobilen Alarmierung.";
+!!@ technicalContact    = "mailto:geoportal@sz.ch";
+!!@ furtherInformation  = "https://www.sz.ch";
+!!@ Themennummer        = "A274";
+!!@ iliCompilerVersion  = "ili2c-5.6.8-e6f7ab6dd5cdba29afc9b24866ecb98c057d82b2";
+!!------------------------------------------------------------------------------
+!!      Version     | wer | was
+!! Datum      | Nr  |     |
+!!------------------------------------------------------------------------------
+!! 2026-11-25 | 1.0 | sde | Erstfassung
+!!==============================================================================
+MODEL SZ_Alarmierung_mobil_V1 (de)
+  AT "https://models.geo.sz.ch"
+  VERSION "2026-11-25" =
+
+  IMPORTS UNQUALIFIED INTERLIS;
+
+  DOMAIN
+    BasketID = OID TEXT*255;
+
+    Punkt =
+      COORD 2672000.000 .. 2719000.000 [m]
+           ,1193000.000 .. 1232000.000 [m]
+           ,ROTATION 2 -> 1;
+
+    Linie =
+      DIRECTED POLYLINE WITH (STRAIGHTS) VERTEX Punkt;
+
+!!------------------------------------------------------------------------------
+  TOPIC Stammdaten =
+    BASKET OID AS BasketID;
+    OID AS UUIDOID;
+!!------------------------------------------------------------------------------
+    CLASS Katalogeintrag (ABSTRACT) =
+      Name       :  MANDATORY  TEXT*255;
+      Code       :  MANDATORY  TEXT*255;
+      SortierNr  :  MANDATORY -999999 .. 999999;
+      Bemerkung  :             TEXT*1000;
+    END Katalogeintrag;
+
+    CLASS Routenart EXTENDS Katalogeintrag =
+      UNIQUE Code;
+      UNIQUE Name;
+    END Routenart;
+
+    CLASS Routenpunktart EXTENDS Katalogeintrag =
+      UNIQUE Code;
+      UNIQUE Name;
+    END Routenpunktart;
+
+  END Stammdaten;
+
+!!------------------------------------------------------------------------------
+  TOPIC Fachdaten =
+    BASKET OID AS BasketID;
+    OID AS UUIDOID;
+    DEPENDS ON SZ_Alarmierung_mobil_V1.Stammdaten;
+!!------------------------------------------------------------------------------
+    CLASS Route =
+      erfasstVon    :  MANDATORY  TEXT*100;
+      erfasstAm     :  MANDATORY  XMLDateTime;
+      geaendertVon  :  MANDATORY  TEXT*100;
+      geaendertAm   :  MANDATORY  XMLDateTime;
+      Routen_ID     :  MANDATORY  TEXT*12;
+      Geometrie     :  MANDATORY  Linie;
+      UNIQUE Routen_ID;
+    END Route;
+
+    CLASS Routenpunkt =
+      erfasstVon    :  MANDATORY  TEXT*100;
+      erfasstAm     :  MANDATORY  XMLDateTime;
+      geaendertVon  :  MANDATORY  TEXT*100;
+      geaendertAm   :  MANDATORY  XMLDateTime;
+      Geometrie     :  MANDATORY  Punkt;
+    END Routenpunkt;
+
+    ASSOCIATION Routenart__Route =
+      rRoutenart (EXTERNAL)  --  {1}     SZ_Alarmierung_mobil_V1.Stammdaten.Routenart;
+      rRoute                 --  {0..*}  Route;
+    END Routenart__Route;
+
+    ASSOCIATION Routenpunktart__Route =
+      rRoutenpunktart (EXTERNAL)  --  {1}     SZ_Alarmierung_mobil_V1.Stammdaten.Routenpunktart;
+      rRoutenpunkt                --  {0..*}  Routenpunkt;
+    END Routenpunktart__Route;
+
+  END Fachdaten;
+
+END SZ_Alarmierung_mobil_V1.
